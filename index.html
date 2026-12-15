@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Scream! — Karaoke for your Karoo</title>
+  <meta name="description" content="Follow the lyrics to songs playing on your iPhone, right on your Hammerhead Karoo 3. Preview Scream! and install it with Hammerhead Companion.">
+  <link rel="canonical" href="https://vovacodes.github.io/scream-karoo/">
+  <link rel="icon" href="media/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="player.js"></script>
+</head>
+<body id="top">
+  <header class="wrapper">
+    <a class="brand" href="#top" aria-label="Scream! home"><img width="40" height="40" src="media/mark.svg" alt="">Scream!</a>
+    <nav aria-label="Main"><a href="#install">Install</a><a href="#faq">FAQ</a><a class="out" href="https://github.com/vovacodes/scream-karoo">GitHub</a></nav>
+  </header>
+  <main>
+    <section class="wrapper hero" aria-label="Scream! for Karoo 3">
+      <div class="intro">
+        <h1><img class="logo" src="media/scream.svg" alt="Scream!" width="1385" height="992"><span>Karaoke for your Karoo.</span></h1>
+        <p>Play a song on your iPhone. Follow the lyrics on your Karoo 3, one line at a time.</p>
+        <div class="actions">
+          <a class="button" href="#install">Install Scream! <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2v15m-7-7 7 7 7-7"/></svg></a>
+          <a class="version" href="https://github.com/vovacodes/scream-karoo/releases/tag/v0.4">v0.4 · Free</a>
+        </div>
+      </div>
+      <figure id="preview">
+        <div class="record">
+          <div class="deck">
+            <video muted playsinline loop preload="metadata" width="1080" height="1920" poster="media/poster.jpg" aria-label="Silent walkthrough of Scream! on a Karoo 3" aria-describedby="movie-description">
+              <source src="media/scream-karoo.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <figcaption>
+          <span id="movie-description" class="sr">Scream! opens from Extensions, connects to a paired iPhone and highlights each line as the song advances. The rider adjusts text size and scrolls the lyrics.</span>
+          <button type="button" id="toggle" hidden aria-label="Play preview"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="play" d="M6 3l15 9-15 9z"/><path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
+          <span id="elapsed" aria-hidden="true">0:00</span>
+          <input id="seek" hidden aria-label="Preview position in seconds" type="range" min="0" max="35" value="0" step="0.1">
+          <a href="media/scream-karoo.mp4" aria-label="Open full preview video" title="Open video">0:35 ↗</a>
+          <noscript><a href="media/scream-karoo.mp4">Watch preview</a></noscript>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="wrapper block" id="install">
+      <div class="section-title">
+        <div class="eyebrow">01 / Installation</div>
+        <h2>Get on <br>the bike.</h2>
+        <a class="out shortcut" href="https://support.hammerhead.io/hc/en-us/articles/31576497036827-Companion-App-Sideloading">Hammerhead’s guide</a>
+      </div>
+      <div class="steps">
+        <article>
+          <h3>Get connected</h3>
+          <p>Open this page on your iPhone. Connect your Karoo 3 to Wi-Fi and pair it with the latest Hammerhead Companion app. Keep your phone online.</p>
+        </article>
+        <article>
+          <h3>Share the APK link</h3>
+          <p>Press and hold the link below. Choose <strong>Share</strong>, then <strong>Hammerhead Companion</strong>. Tap <strong>Install</strong> on your Karoo when prompted.</p>
+          <div class="download">
+            <a class="button" href="https://github.com/vovacodes/scream-karoo/releases/download/v0.4/Scream-0.4.apk"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>Scream-0.4.apk</a>
+            <button type="button" id="share" hidden>Share link</button>
+          </div>
+          <p class="fine"><a href="https://github.com/vovacodes/scream-karoo/releases/download/v0.4/Scream-0.4.apk.sha256">SHA-256</a> · <a href="https://github.com/vovacodes/scream-karoo/releases/tag/v0.4">Release notes</a></p>
+        </article>
+        <article>
+          <h3>Play a song</h3>
+          <p>Find <strong>Scream!</strong> in <strong>Apps → Extensions</strong> on your Karoo. Choose <strong>Open → Connect iPhone</strong> and allow Nearby devices. Select your phone and start a song in Spotify or another music app.</p>
+          <p>For a first pairing, choose <strong>Pair an iPhone</strong> if shown. In iPhone Bluetooth settings, tap the name on the Karoo, usually <strong>Karoo BT Audio</strong>. Confirm matching codes on both devices. Keep the existing Companion connection.</p>
+        </article>
+      </div>
+    </section>
+    <section class="wrapper block" id="faq">
+      <div class="section-title"><div class="eyebrow">02 / FAQ</div><h2>Sound <br>check.</h2></div>
+      <div class="faq">
+        <details><summary>What do I need?</summary><p>Scream! 0.4 runs on a Hammerhead Karoo 3 paired with an iPhone. Your music app needs to share the title and artist with iOS Now Playing. Android phones and Karoo 2 are outside this release.</p><p>Set up and use the screen while stopped. Scream! opens in its own window, separate from your ride data.</p></details>
+        <details><summary>Can I try it offline?</summary><p>Tap <strong>Try demo</strong> for a silent walkthrough with original lyrics. Live searches need Wi-Fi or an online phone connected through Companion.</p></details>
+        <details><summary>How do I control the song?</summary><p>Use the controls below the lyrics to skip back, play, pause or skip ahead. Tap <strong>Aa</strong> to change text size. Drag to read ahead, then tap to follow the song again. Reopen Scream! to reconnect to the last working phone.</p></details>
+        <details><summary>Why are the lyrics missing or still?</summary><p>Check that the title and artist appear on the iPhone’s lock screen and the Karoo can get online. <a href="https://lrclib.net/">LRCLIB</a> may have only plain lyrics for a recording, or none at all. Scroll plain lyrics by hand.</p></details>
+        <details><summary>How do I update Scream!?</summary><p>If you installed via a GitHub link, check the app details on your Karoo for updates. You can also share the latest APK link from <a href="https://github.com/vovacodes/scream-karoo/releases">GitHub Releases</a> through Companion.</p></details>
+        <details id="privacy"><summary>What data does Scream! share?</summary><p>Your music login stays on your iPhone. When the player is open, it reads Now Playing information over Bluetooth. To find lyrics, it sends the title, artist and any available album and duration to LRCLIB over HTTPS. Lookups include the app ID, version and public project URL. Companion may relay requests.</p><p>The Karoo remembers the phone’s Bluetooth address and your text size. Up to 24 results stay in memory while the app runs. Scream! writes no listening history to disk. Close the player to stop following playback.</p><p><a href="https://lrclib.net/privacy">LRCLIB privacy policy</a> · <a href="https://lrclib.net/developers/authorizations/nsegmDnQU1AG91B9DqAtjW9PD2Z4Mh73_BgaL6U2ldI">API authorization</a></p></details>
+        <details><summary>Where can I get help?</summary><p><a href="https://github.com/vovacodes/scream-karoo/issues">Open a GitHub issue</a> with the app version, Karoo software version and steps to reproduce the problem. Issues are public, so leave out personal details and Bluetooth identifiers.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrapper">
+    <div><a class="brand" href="#top"><img width="40" height="40" src="media/mark.svg" alt="">Scream!</a><p>Made in Amsterdam</p></div>
+    <nav aria-label="More"><a href="https://github.com/vovacodes/scream-karoo/releases">Releases</a><a href="screenshots/welcome.png">Screenshot</a><a href="#privacy">Privacy</a><a href="https://github.com/vovacodes/scream-karoo/issues">Support</a></nav>
+    <p class="disclaimer">Independent app by <a href="https://github.com/vovacodes">vovacodes</a>. Unaffiliated with Hammerhead, Spotify or Apple. Lyrics belong to their respective rights holders.</p>
+  </footer>
+</body>
+</html>
