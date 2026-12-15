@@ -14,7 +14,9 @@ Karaoke for your Hammerhead Karoo 3. Follow the lyrics to songs playing on your 
 
 [Hammerhead’s installation guide](https://support.hammerhead.io/hc/en-us/articles/31576497036827-Companion-App-Sideloading) · [Release checksum](https://github.com/vovacodes/scream-karoo/releases/download/v0.4/Scream-0.4.apk.sha256) · [FAQ](https://vovacodes.github.io/scream-karoo/#faq)
 
-<img src="screenshots/welcome.png" alt="The welcome screen on Karoo 3" width="240">
+## Screenshots
+
+<img src="screenshots/welcome.png" alt="The welcome screen on Karoo 3" width="240"> <img src="screenshots/demo.png" width="240" alt="The current line highlighted in the offline demo">
 
 ## Compatibility and privacy
 
