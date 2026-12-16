@@ -44,7 +44,7 @@ export function Introduction() {
         Karaoke for your Karoo.
       </h1>
       <p className="mx-auto mt-3 max-w-[22em] text-lg leading-snug text-balance text-muted-foreground min-[840px]:mx-0 lg:text-xl">
-        Play a song on your iPhone. Follow the lyrics on your Karoo 3.
+        Scream to songs playing on your phone
       </p>
       <div className="mt-6 lg:mt-8">
         <InstallButton href="#install" />
