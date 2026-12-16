@@ -47,7 +47,7 @@ export function Introduction() {
       <div className="mt-6 lg:mt-8">
         <Button size="lg" asChild className="h-12 gap-3 px-6 text-base">
           <a href="#install">
-            <span>{`Install Scream! · v${version}`}</span>
+            <span>Install Scream! <span className="text-secondary/75 group-hover/button:text-secondary/80">{`· v${version}`}</span></span>
             <HugeiconsIcon icon={ArrowDown02Icon} strokeWidth={2} aria-hidden />
           </a>
         </Button>
