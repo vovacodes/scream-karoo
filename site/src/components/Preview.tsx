@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, type PointerEvent } from "react"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowUpRight01Icon, PauseIcon, PlayIcon } from "@hugeicons/core-free-icons"
 import { Button } from "@/components/ui/button"
@@ -11,6 +11,8 @@ function clock(seconds: number) {
 
 export function Preview() {
   const ref = useRef<HTMLVideoElement>(null)
+  const drag = useRef<{ pointerId: number, resume: boolean } | null>(null)
+  const pendingTime = useRef<number | null>(null)
   const [playing, setPlaying] = useState(false)
   const [time, setTime] = useState(0)
   const [duration, setDuration] = useState(21)
@@ -20,7 +22,11 @@ export function Preview() {
     const video = ref.current!
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
-    const pauseOnReduce = () => { if (motion.matches) video.pause() }
+    const pauseOnReduce = () => {
+      if (!motion.matches) return
+      if (drag.current) drag.current.resume = false
+      video.pause()
+    }
     motion.addEventListener("change", pauseOnReduce)
     if (Number.isFinite(video.duration)) setDuration(video.duration)
     if (!motion.matches && !connection?.saveData) video.play().catch(() => setPlaying(false))
@@ -33,6 +39,31 @@ export function Preview() {
     else video.pause()
   }
 
+  // Keep the thumb under the pointer while the decoder catches up. Only the
+  // latest requested frame matters during a quick drag or before metadata loads.
+  function flushSeek() {
+    const video = ref.current!
+    if (pendingTime.current === null || !Number.isFinite(video.duration) || video.seeking) return
+    const next = pendingTime.current
+    pendingTime.current = null
+    // At the exact end WebKit loops to zero even while paused. Stop on the last frame.
+    video.currentTime = Math.min(next, Math.max(0, video.duration - 1 / 30))
+  }
+
+  function beginDrag(event: PointerEvent) {
+    if (!event.isPrimary || event.button !== 0 || drag.current) return
+    const video = ref.current!
+    drag.current = { pointerId: event.pointerId, resume: !video.paused }
+    video.pause()
+  }
+
+  function endDrag(event: PointerEvent) {
+    if (drag.current?.pointerId !== event.pointerId) return
+    const { resume } = drag.current
+    drag.current = null
+    if (resume) ref.current!.play().catch(() => setPlaying(false))
+  }
+
   return (
     <figure id="preview" className="min-w-0">
       <div className="record">
@@ -42,8 +73,16 @@ export function Preview() {
             poster="media/poster.jpg" src={movie}
             aria-label="Scream! offline demo in a Karoo 3 frame" aria-describedby="movie-description"
             onClick={toggle} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
-            onTimeUpdate={e => setTime(e.currentTarget.currentTime)}
-            onLoadedMetadata={e => setDuration(e.currentTarget.duration)}
+            onTimeUpdate={e => {
+              if (!drag.current && pendingTime.current === null && !e.currentTarget.seeking) {
+                setTime(e.currentTarget.currentTime)
+              }
+            }}
+            onLoadedMetadata={e => {
+              setDuration(e.currentTarget.duration)
+              flushSeek()
+            }}
+            onSeeked={flushSeek}
             onError={() => setError(true)}
           />
         </div>
@@ -55,11 +94,14 @@ export function Preview() {
             <HugeiconsIcon icon={playing ? PauseIcon : PlayIcon} strokeWidth={2} aria-hidden />
           </Button>
           <span aria-hidden>{clock(time)}</span>
-          <Slider min={0} max={duration} step={0.1} value={[time]} className="h-10 min-w-0 flex-1"
+          <Slider min={0} max={duration} step={0.1} value={[time]} className="h-11 min-w-0 flex-1 cursor-pointer"
             aria-label="Preview position" aria-valuetext={clock(time)}
+            onPointerDown={beginDrag} onPointerUp={endDrag}
+            onPointerCancel={endDrag} onLostPointerCapture={endDrag}
             onValueChange={([next]) => {
-              ref.current!.currentTime = next
               setTime(next)
+              pendingTime.current = next
+              flushSeek()
             }}
           />
         </>}
