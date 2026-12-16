@@ -1,8 +1,7 @@
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowDown02Icon, ArrowUpRight01Icon } from "@hugeicons/core-free-icons"
 import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { project, releaseUrl, version, guide } from "@/lib/release"
+import { project, version, guide } from "@/lib/release"
 
 function Brand() {
   return (
@@ -45,16 +44,16 @@ export function Introduction() {
       <p className="mx-auto mt-3 max-w-[22em] text-lg leading-snug text-balance text-muted-foreground min-[840px]:mx-0 lg:text-xl">
         Play a song on your iPhone. Follow the lyrics on your Karoo 3.
       </p>
-      <div className="mt-6 flex items-center justify-center gap-4 min-[840px]:justify-start lg:mt-8">
-        <Button size="lg" asChild className="h-12 gap-3 px-6 text-base">
+      <div className="mt-6 lg:mt-8">
+        <Button size="lg" asChild className="h-15 flex-col gap-0.5 px-7 text-base">
           <a href="#install">
-            Install Scream!
-            <HugeiconsIcon icon={ArrowDown02Icon} strokeWidth={2} aria-hidden />
+            <span className="flex items-center gap-2 leading-5">
+              Install Scream!
+              <HugeiconsIcon icon={ArrowDown02Icon} strokeWidth={2} aria-hidden />
+            </span>
+            <span className="text-xs leading-4 text-primary-foreground/70">v{version}</span>
           </a>
         </Button>
-        <Badge variant="secondary" asChild className="h-6 px-2.5">
-          <a href={releaseUrl} aria-label={`Release notes for version ${version}, free`}>v{version} · Free</a>
-        </Badge>
       </div>
     </div>
   )
