@@ -1,1 +1,0 @@
-import{o as e}from"./dist.CHM8iJ48.js";var t=e();function n(){return(0,t.jsx)(`span`,{className:`inline-wordmark`,children:`Scream!`})}var r=`https://github.com/vovacodes/scream-karoo`,i=`${r}/releases/download/v0.5/Scream-0.5.apk`,a=`${r}/releases/tag/v0.5`;export{n as i,r as n,a as r,i as t};

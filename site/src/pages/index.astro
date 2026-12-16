@@ -31,7 +31,7 @@ const heading = "font-heading text-4xl font-bold tracking-tight sm:text-5xl lg:t
   <Separator />
   <main>
     <section class="grid items-center gap-12 pt-8 pb-14 min-[840px]:grid-cols-2 min-[840px]:gap-[5%] min-[840px]:pt-[5vh] min-[840px]:pb-[8vh]" aria-label="Scream! for Karoo 3">
-      <Introduction />
+      <Introduction client:load />
       <div class="min-w-0">
         <Preview client:load />
         <noscript><a class="block text-center underline" href="media/scream-karoo.mp4">Watch preview</a></noscript>
@@ -51,7 +51,9 @@ const heading = "font-heading text-4xl font-bold tracking-tight sm:text-5xl lg:t
         <Separator />
         <article class={step}>
           <h3 class={stepTitle}>Send the app to your Karoo</h3>
-          <p>On your iPhone, tap <strong>Share link</strong> and choose Hammerhead Companion. If you don't see that button, press and hold <strong>Install <Wordmark /></strong> and tap <strong>Share</strong>. Confirm with <strong>Install</strong> on your Karoo.</p>
+          <p id="manual-install" class="group scroll-mt-16">
+            On your iPhone, <span class="group-target:hidden">tap <strong>Install <Wordmark /></strong></span><span class="hidden group-target:inline">press and hold <strong>Download APK</strong>, tap <strong>Share</strong>,</span> and choose Hammerhead Companion. Then tap <strong>Install</strong> on your Karoo.
+          </p>
           <Download client:load />
         </article>
         <Separator />

@@ -47,7 +47,7 @@ export function Introduction() {
         Scream to songs playing on your phone
       </p>
       <div className="mt-6 lg:mt-8">
-        <InstallButton href="#install" />
+        <InstallButton />
       </div>
     </div>
   )
