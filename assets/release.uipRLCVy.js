@@ -1,1 +1,0 @@
-var e=`https://github.com/vovacodes/scream-karoo`,t=`Scream-0.4.apk`,n=`${e}/releases/download/v0.4/${t}`,r=`${e}/releases/tag/v0.4`;export{r as i,n,e as r,t};

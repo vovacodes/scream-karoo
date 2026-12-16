@@ -7,13 +7,10 @@ html.dark {
 .brand {
   display: inline-flex;
   align-items: center;
-  min-height: 1lh;
-  gap: 6px;
-  font: italic 900 29px/1.5 Arial, "Helvetica Neue", sans-serif;
-  letter-spacing: -.08em;
+  min-height: 44px;
+  gap: 2px;
 }
-.brand-head { transform: rotate(8deg); }
-.brand-wordmark { width: 3.4em; height: auto; }
+.brand-wordmark { width: 99px; height: auto; }
 .logo { width: min(100%, 58vh, 530px); margin: 0 0 24px -1%; }
 
 .record {
@@ -50,12 +47,17 @@ html.dark {
   .deck { width: 57%; }
 }
 @media (max-width: 839px) {
-  .brand { font-size: 25px; gap: 4px; }
+  .brand { min-height: 38px; gap: 1px; }
+  .brand-wordmark { width: 85px; }
   .brand-head { width: 32px; height: 32px; }
   .logo { margin: 0 auto 21px; width: min(86%, 380px); }
   .record { max-width: 470px; }
   .deck { width: 60%; }
 }
 @media (max-width: 380px) {
-  .brand-head { display: none; }
+  header .brand-head { width: 26px; height: 26px; }
+  header .brand-wordmark { width: 74px; }
+}
+@media (max-width: 355px) {
+  header .brand-head { display: none; }
 }

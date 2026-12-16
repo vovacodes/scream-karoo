@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
-import { project } from "@/lib/release"
+import { project, version } from "@/lib/release"
 
 const entries = [
   {
@@ -8,7 +8,7 @@ const entries = [
     question: "Which devices can I use?",
     answer: (
       <>
-        <p>You need a Karoo 3 and an iPhone. Version 0.4 doesn't support Karoo 2 or Android phones.</p>
+        <p>You need a Karoo 3 and an iPhone. Version {version} doesn't support Karoo 2 or Android phones.</p>
         <p>Scream! opens in its own window, separate from your ride data. Set it up and read lyrics while stopped.</p>
       </>
     ),

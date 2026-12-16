@@ -13,7 +13,7 @@ export function Preview() {
   const ref = useRef<HTMLVideoElement>(null)
   const [playing, setPlaying] = useState(false)
   const [time, setTime] = useState(0)
-  const [duration, setDuration] = useState(35)
+  const [duration, setDuration] = useState(21)
   const [error, setError] = useState(false)
 
   useEffect(() => {
@@ -35,12 +35,13 @@ export function Preview() {
 
   return (
     <figure id="preview" className="min-w-0">
+      <p className="mb-3 text-center text-sm text-muted-foreground">Preview of Scream! 0.5</p>
       <div className="record">
         <div className="deck">
           <video ref={ref} muted playsInline loop preload="metadata" width="1080" height="1920"
             className="block aspect-[9/16] h-auto w-full cursor-pointer"
             poster="media/poster.jpg" src={movie}
-            aria-label="Silent walkthrough of Scream! on a Karoo 3" aria-describedby="movie-description"
+            aria-label="Scream! offline demo in a Karoo 3 frame" aria-describedby="movie-description"
             onClick={toggle} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
             onTimeUpdate={e => setTime(e.currentTarget.currentTime)}
             onLoadedMetadata={e => setDuration(e.currentTarget.duration)}
@@ -49,7 +50,7 @@ export function Preview() {
         </div>
       </div>
       <figcaption className="mx-auto mt-3 flex max-w-sm items-center justify-center gap-3 text-sm text-muted-foreground tabular-nums">
-        <span id="movie-description" className="sr-only">The rider opens Scream! and connects an iPhone. Scream! highlights the current line as the song plays. The rider changes the text size and scrolls through the lyrics.</span>
+        <span id="movie-description" className="sr-only">The welcome screen opens the silent demo of Last Ferry. Lyrics scroll as the current line turns white. Tapping Aa makes the lyrics larger.</span>
         {error ? <span role="status">Preview unavailable</span> : <>
           <Button size="icon-lg" variant="outline" aria-label={playing ? "Pause preview" : "Play preview"} onClick={toggle}>
             <HugeiconsIcon icon={playing ? PauseIcon : PlayIcon} strokeWidth={2} aria-hidden />
