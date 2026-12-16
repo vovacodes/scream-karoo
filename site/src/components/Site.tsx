@@ -3,11 +3,13 @@ import { ArrowDown02Icon, ArrowUpRight01Icon } from "@hugeicons/core-free-icons"
 import { Button } from "@/components/ui/button"
 import { project, version, guide } from "@/lib/release"
 
-function Brand() {
+function Brand({ header = false }: { header?: boolean }) {
   return (
     <a className="brand" href="#top" aria-label="Scream! home">
-      <img width="40" height="40" src="media/mark.svg" alt="" />
-      Scream!
+      <img className="brand-head" width="40" height="40" src="media/mark.svg" alt="" />
+      {header ? (
+        <img className="brand-wordmark" width="100" height="26" src="media/wordmark.svg" alt="Scream!" />
+      ) : "Scream!"}
     </a>
   )
 }
@@ -15,7 +17,7 @@ function Brand() {
 export function Header() {
   return (
     <header className="flex min-h-18 items-center justify-between sm:min-h-20">
-      <Brand />
+      <Brand header />
       <nav aria-label="Main" className="flex items-center sm:gap-1">
         <Button variant="ghost" asChild className="px-2 sm:px-4">
           <a href="#install">Install</a>
