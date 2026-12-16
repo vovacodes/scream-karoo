@@ -1,4 +1,5 @@
 ---
+import { Wordmark } from "@/components/Wordmark"
 import "@/styles/global.css"
 import "@/styles/branding.css"
 import { Header, Introduction, Guide, Footer } from "@/components/Site"
@@ -39,7 +40,7 @@ const heading = "font-heading text-4xl font-bold tracking-tight sm:text-5xl lg:t
     <Separator />
     <section class={section} id="install">
       <div>
-        <h2 class={heading}>Install <br class="hidden min-[840px]:block" />Scream!</h2>
+        <h2 class={heading}>Install <br class="hidden min-[840px]:block" /><Wordmark /></h2>
         <Guide />
       </div>
       <div class="space-y-8">
@@ -50,20 +51,20 @@ const heading = "font-heading text-4xl font-bold tracking-tight sm:text-5xl lg:t
         <Separator />
         <article class={step}>
           <h3 class={stepTitle}>Send the app to your Karoo</h3>
-          <p>On your iPhone, tap <strong>Share link</strong> and choose Hammerhead Companion. If you don't see that button, press and hold <strong>Install Scream!</strong> and tap <strong>Share</strong>. Confirm with <strong>Install</strong> on your Karoo.</p>
+          <p>On your iPhone, tap <strong>Share link</strong> and choose Hammerhead Companion. If you don't see that button, press and hold <strong>Install <Wordmark /></strong> and tap <strong>Share</strong>. Confirm with <strong>Install</strong> on your Karoo.</p>
           <Download client:load />
         </article>
         <Separator />
         <article class={step}>
           <h3 class={stepTitle}>Connect your iPhone</h3>
-          <p>On your Karoo, go to <strong>Apps</strong> and select <strong>Extensions</strong>. Tap <strong>Open</strong> next to Scream! and choose <strong>Connect iPhone</strong>. Allow access to nearby devices.</p>
-          <p>Keep Hammerhead Companion connected. If Scream! lists your iPhone, tap its name. If it lists other devices instead, tap <strong>Pair an iPhone</strong>.</p>
+          <p>On your Karoo, go to <strong>Apps</strong> and select <strong>Extensions</strong>. Tap <strong>Open</strong> next to <Wordmark /> and choose <strong>Connect iPhone</strong>. Allow access to nearby devices.</p>
+          <p>Keep Hammerhead Companion connected. If <Wordmark /> lists your iPhone, tap its name. If it lists other devices instead, tap <strong>Pair an iPhone</strong>.</p>
           <p>To pair for the first time, open Bluetooth settings on your iPhone. Tap the name on your Karoo's screen, usually <strong>Karoo BT Audio</strong>. If the codes match, confirm on both devices.</p>
         </article>
         <Separator />
         <article class={step}>
           <h3 class={stepTitle}>Play a song</h3>
-          <p>Start a song in Spotify or another music app on your iPhone. Scream! looks up the lyrics and shows them on your Karoo.</p>
+          <p>Start a song in Spotify or another music app on your iPhone. <Wordmark /> looks up the lyrics and shows them on your Karoo.</p>
         </article>
       </div>
     </section>

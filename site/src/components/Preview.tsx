@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent } from "react"
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowUpRight01Icon, PauseIcon, PlayIcon } from "@hugeicons/core-free-icons"
 import { Button } from "@/components/ui/button"
@@ -27,10 +27,25 @@ export function Preview() {
       if (drag.current) drag.current.resume = false
       video.pause()
     }
+    // A touch can finish outside the rail or lose capture as Safari retargets it.
+    const endDrag = (event: PointerEvent | FocusEvent) => {
+      const active = drag.current
+      if (!active || ("pointerId" in event && active.pointerId !== event.pointerId)) return
+      drag.current = null
+      if (active.resume) video.play().catch(() => setPlaying(false))
+    }
+    window.addEventListener("pointerup", endDrag)
+    window.addEventListener("pointercancel", endDrag)
+    window.addEventListener("blur", endDrag)
     motion.addEventListener("change", pauseOnReduce)
     if (Number.isFinite(video.duration)) setDuration(video.duration)
     if (!motion.matches && !connection?.saveData) video.play().catch(() => setPlaying(false))
-    return () => motion.removeEventListener("change", pauseOnReduce)
+    return () => {
+      window.removeEventListener("pointerup", endDrag)
+      window.removeEventListener("pointercancel", endDrag)
+      window.removeEventListener("blur", endDrag)
+      motion.removeEventListener("change", pauseOnReduce)
+    }
   }, [])
 
   function toggle() {
@@ -50,18 +65,11 @@ export function Preview() {
     video.currentTime = Math.min(next, Math.max(0, video.duration - 1 / 30))
   }
 
-  function beginDrag(event: PointerEvent) {
+  function beginDrag(event: ReactPointerEvent) {
     if (!event.isPrimary || event.button !== 0 || drag.current) return
     const video = ref.current!
     drag.current = { pointerId: event.pointerId, resume: !video.paused }
     video.pause()
-  }
-
-  function endDrag(event: PointerEvent) {
-    if (drag.current?.pointerId !== event.pointerId) return
-    const { resume } = drag.current
-    drag.current = null
-    if (resume) ref.current!.play().catch(() => setPlaying(false))
   }
 
   return (
@@ -94,11 +102,10 @@ export function Preview() {
             <HugeiconsIcon icon={playing ? PauseIcon : PlayIcon} strokeWidth={2} aria-hidden />
           </Button>
           <span aria-hidden>{clock(time)}</span>
-          <Slider min={0} max={duration} step={0.1} value={[time]} className="h-11 min-w-0 flex-1 cursor-pointer"
-            aria-label="Preview position" aria-valuetext={clock(time)}
-            onPointerDown={beginDrag} onPointerUp={endDrag}
-            onPointerCancel={endDrag} onLostPointerCapture={endDrag}
-            onValueChange={([next]) => {
+          <Slider min={0} max={Math.round(duration * 10) / 10} step={0.1} value={time} className="flex-1"
+            aria-label="Preview position" format={clock}
+            onPointerDownCapture={beginDrag}
+            onValueChange={next => {
               setTime(next)
               pendingTime.current = next
               flushSeek()

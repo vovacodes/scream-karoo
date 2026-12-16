@@ -1,3 +1,4 @@
+import { Wordmark } from "@/components/Wordmark"
 import { useEffect, useState } from "react"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Copy01Icon, Share08Icon, Tick02Icon } from "@hugeicons/core-free-icons"
@@ -49,7 +50,7 @@ export function Download() {
           </Button>
         )}
       </div>
-      {error && <p role="status" className="mt-2 text-sm">Press and hold Install Scream! to share or copy the link.</p>}
+      {error && <p role="status" className="mt-2 text-sm">Press and hold Install <Wordmark /> to share or copy the link.</p>}
       <div className="mt-1 flex items-center gap-4">
         <Button variant="link" asChild size="sm" className="px-0 text-muted-foreground">
           <a href={downloadUrl + ".sha256"}>SHA-256</a>

@@ -1,3 +1,4 @@
+import { Wordmark } from "@/components/Wordmark"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons"
 import { InstallButton } from "@/components/InstallButton"
@@ -94,7 +95,7 @@ export function Footer() {
         ))}
       </nav>
       <p className="w-full text-sm leading-relaxed text-pretty text-muted-foreground">
-        <a className="underline underline-offset-4 hover:text-foreground" href="https://github.com/vovacodes">vovacodes</a> built Scream! independently of Hammerhead, Spotify and Apple. Copyright holders retain the rights to their lyrics.
+        <a className="underline underline-offset-4 hover:text-foreground" href="https://github.com/vovacodes">vovacodes</a> built <Wordmark /> independently of Hammerhead, Spotify and Apple. Copyright holders retain the rights to their lyrics.
       </p>
     </footer>
   )

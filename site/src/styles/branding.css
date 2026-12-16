@@ -61,3 +61,22 @@ html.dark {
 @media (max-width: 355px) {
   header .brand-head { display: none; }
 }
+
+/* Keep the name as real text for selection, search, forced colors and speech.
+   Scale the artwork to the surrounding type and inherit the text color. */
+@supports (mask-image: url("")) {
+  @media (forced-colors: none) {
+    .inline-wordmark {
+      display: inline-block;
+      width: 3.45em;
+      height: .96em;
+      vertical-align: -.12em;
+      overflow: hidden;
+      white-space: nowrap;
+      text-indent: 100%;
+      background: currentColor;
+      mask: url("../../../media/wordmark.svg") center / contain no-repeat;
+    }
+    h2 .inline-wordmark { font-size: .92em; vertical-align: -.09em; }
+  }
+}
