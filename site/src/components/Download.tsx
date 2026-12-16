@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { Copy01Icon, Download04Icon, Share08Icon, Tick02Icon } from "@hugeicons/core-free-icons"
+import { ArrowDownToLineIcon, Copy01Icon, Share08Icon, Tick02Icon } from "@hugeicons/core-free-icons"
 import { Button } from "@/components/ui/button"
 import { apk, downloadUrl, releaseUrl } from "@/lib/release"
 
@@ -42,7 +42,7 @@ export function Download() {
       <div className="flex flex-wrap items-center gap-2 sm:gap-3">
         <Button asChild size="lg" className="h-11">
           <a href={downloadUrl}>
-            <HugeiconsIcon icon={Download04Icon} strokeWidth={2} aria-hidden />
+            <HugeiconsIcon icon={ArrowDownToLineIcon} strokeWidth={2} aria-hidden />
             {apk}
           </a>
         </Button>

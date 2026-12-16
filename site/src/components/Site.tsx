@@ -1,5 +1,5 @@
 import { HugeiconsIcon } from "@hugeicons/react"
-import { ArrowDown02Icon, ArrowUpRight01Icon } from "@hugeicons/core-free-icons"
+import { ArrowDownToLineIcon, ArrowUpRight01Icon } from "@hugeicons/core-free-icons"
 import { Button } from "@/components/ui/button"
 import { project, version, guide } from "@/lib/release"
 
@@ -50,7 +50,7 @@ export function Introduction() {
         <Button size="lg" asChild className="h-12 gap-3 px-6 text-base">
           <a href="#install">
             <span>Install Scream! <span className="text-secondary/75 group-hover/button:text-secondary/80">{`· v${version}`}</span></span>
-            <HugeiconsIcon icon={ArrowDown02Icon} strokeWidth={2} aria-hidden />
+            <HugeiconsIcon icon={ArrowDownToLineIcon} strokeWidth={2} aria-hidden />
           </a>
         </Button>
       </div>
