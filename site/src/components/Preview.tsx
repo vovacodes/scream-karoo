@@ -35,7 +35,6 @@ export function Preview() {
 
   return (
     <figure id="preview" className="min-w-0">
-      <p className="mb-3 text-center text-sm text-muted-foreground">Preview of Scream! 0.5</p>
       <div className="record">
         <div className="deck">
           <video ref={ref} muted playsInline loop preload="metadata" width="1080" height="1920"

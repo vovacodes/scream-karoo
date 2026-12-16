@@ -74,7 +74,17 @@ export function Footer() {
     <footer className="flex flex-wrap items-center justify-between gap-6 py-10 sm:py-12">
       <div>
         <Brand />
-        <p className="mt-1 text-sm text-muted-foreground">Made in Amsterdam</p>
+        <p className="mt-1 text-sm text-muted-foreground">
+          made on{" "}
+          <svg role="img" aria-label="a bike" className="inline-block h-[1em] w-auto align-[-0.14em]"
+            viewBox="0 0 32 24" fill="none" stroke="currentColor" strokeWidth="1.8"
+            strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="7" cy="16.5" r="5.8" />
+            <circle cx="25" cy="16.5" r="5.8" />
+            <path d="M7 16.5 12 7.5 20.5 7.5 15.5 16.5H7 M15.5 16.5 10 4.5 M7.5 4.5H12 M25 16.5 19 2H23Q26 2 24 5" />
+          </svg>{" "}
+          in Amsterdam
+        </p>
       </div>
       <nav aria-label="More" className="-mx-2 flex flex-wrap sm:-mx-3">
         {links.map(([label, url]) => (
