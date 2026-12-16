@@ -45,13 +45,10 @@ export function Introduction() {
         Play a song on your iPhone. Follow the lyrics on your Karoo 3.
       </p>
       <div className="mt-6 lg:mt-8">
-        <Button size="lg" asChild className="h-15 flex-col gap-0.5 px-7 text-base">
+        <Button size="lg" asChild className="h-12 gap-3 px-6 text-base">
           <a href="#install">
-            <span className="flex items-center gap-2 leading-5">
-              Install Scream!
-              <HugeiconsIcon icon={ArrowDown02Icon} strokeWidth={2} aria-hidden />
-            </span>
-            <span className="text-xs leading-4 text-primary-foreground/70">v{version}</span>
+            <span>{`Install Scream! · v${version}`}</span>
+            <HugeiconsIcon icon={ArrowDown02Icon} strokeWidth={2} aria-hidden />
           </a>
         </Button>
       </div>
