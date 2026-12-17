@@ -26,6 +26,12 @@ html.dark {
   --vignette: radial-gradient(ellipse at 50% 46%, black 41%, rgb(0 0 0 / 94%) 52%,
     rgb(0 0 0 / 77%) 63%, rgb(0 0 0 / 51%) 74%, rgb(0 0 0 / 21%) 88%, transparent);
   --mask: var(--ends), var(--sides), var(--vignette);
+}
+.ride:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+.ride > :is(video, img) {
   -webkit-mask-image: var(--mask);
   -webkit-mask-composite: source-in;
   mask-image: var(--mask);

@@ -41,7 +41,7 @@ export function Introduction() {
     <div className="text-center min-[840px]:text-left">
       <h1 className="font-heading text-3xl leading-tight font-bold tracking-tight text-balance sm:text-4xl lg:text-[clamp(2.25rem,3.55vw,3rem)]">
         <img className="logo" src="media/scream.svg" alt="Scream!" width="1511" height="992" />
-        Karaoke for your Karoo.
+        Turn your Karoo into a karaoke machine
       </h1>
       <p className="mx-auto mt-3 max-w-[22em] text-lg leading-snug text-balance text-muted-foreground min-[840px]:mx-0 lg:text-xl">
         Scream to songs playing on your phone

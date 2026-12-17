@@ -19,12 +19,12 @@ const heading = "font-heading text-4xl font-bold tracking-tight sm:text-5xl lg:t
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000">
-  <title>Scream! | Karaoke for your Karoo</title>
+  <title>Scream! | Turn your Karoo into a karaoke machine</title>
   <meta name="description" content="See lyrics on your Hammerhead Karoo 3 as music plays on your iPhone. Watch the demo and install Scream! with Hammerhead Companion.">
   <link rel="canonical" href="https://vovacodes.github.io/scream-karoo/">
   <link rel="icon" href="media/icon.svg" type="image/svg+xml">
   <meta name="color-scheme" content="dark" />
-  <noscript><style is:inline>[data-slot="accordion"], #preview figcaption { display: none; }</style></noscript>
+  <noscript><style is:inline>[data-slot="accordion"], #preview button { display: none; }</style></noscript>
 </head>
 <body id="top" class="mx-auto w-[89%] max-w-[590px] min-[840px]:w-[88%] min-[840px]:max-w-[1176px]">
   <Header />
@@ -34,7 +34,11 @@ const heading = "font-heading text-4xl font-bold tracking-tight sm:text-5xl lg:t
       <Introduction client:load />
       <div class="min-w-0">
         <Preview client:load />
-        <noscript><a class="block text-center underline" href="media/scream-ride.mp4">Watch preview</a></noscript>
+        <noscript>
+          <a class="ride block" href="media/scream-ride.mp4">
+            <img src="media/scream-ride.jpg" width="960" height="1200" alt="Watch the Scream! preview" />
+          </a>
+        </noscript>
       </div>
     </section>
     <Separator />
