@@ -9,8 +9,20 @@ const entries = [
     question: "Which devices can I use?",
     answer: (
       <>
-        <p>You need a Karoo 3 and an iPhone. Version {version} doesn't support Karoo 2 or Android phones.</p>
-        <p><Wordmark /> opens in its own window, separate from your ride data. Set it up and read lyrics while stopped.</p>
+        <p>Version {version} has been tested on Karoo 3 with an iPhone. Android phones are untested. Karoo 2 is unsupported.</p>
+        <p>The optional ride field shows the song and artist. Set up the field and read lyrics while stopped.</p>
+      </>
+    ),
+  },
+  {
+    id: "connection",
+    question: "What if my phone won’t connect?",
+    answer: (
+      <>
+        <p>Open Hammerhead Companion on your phone and check that your Karoo is connected. Play a song and check the media controls on your Karoo. On the <strong>Can’t connect</strong> screen, tap <strong>Try again</strong>.</p>
+        <p>The Companion media connection uses an undocumented interface that can change with Karoo updates. If it’s unavailable, the player can reconnect to a previously paired iPhone over Bluetooth.</p>
+        <p>To set this up manually, tap <strong>Connect via Bluetooth</strong> on the error screen. Allow Nearby devices and choose your iPhone. For a new pairing, tap <strong>Pair an iPhone</strong> if shown. In iPhone Bluetooth settings, tap the name on your Karoo and confirm the matching codes.</p>
+        <p>The ride field uses Companion for song details. You can still tap <strong>Open <Wordmark /></strong> to launch the player when no song is shown.</p>
       </>
     ),
   },
@@ -31,7 +43,7 @@ const entries = [
       <>
         <p>Use the buttons below the lyrics to pause, resume or skip tracks. Tap <strong>Aa</strong> to change the text size.</p>
         <p>Drag the lyrics to read ahead. Tap them to return to the current line.</p>
-        <p>When you reopen <Wordmark />, it tries to reconnect to the last iPhone you used.</p>
+        <p>When you reopen <Wordmark />, it tries Companion first.</p>
       </>
     ),
   },
@@ -59,10 +71,11 @@ const entries = [
     question: <span>What data does <Wordmark /> share?</span>,
     answer: (
       <>
-        <p>While the player is open, <Wordmark /> reads the song details and playback position from your iPhone over Bluetooth. Your music login stays on your iPhone.</p>
+        <p><Wordmark /> reads song details and playback position through Companion or a direct iPhone Bluetooth connection. Your music login stays on your phone.</p>
+        <p>When Karoo requests the ride field, it uses Companion to show the title and artist. The field itself makes no lyric requests and adds nothing to your ride file.</p>
         <p><Wordmark /> sends the song title and artist to LRCLIB over an encrypted connection. It includes the album and track length when available. Hammerhead Companion can relay the request. Each request identifies <Wordmark /> by its app identifier, version and GitHub address.</p>
-        <p><Wordmark /> saves your iPhone's Bluetooth address and your preferred text size on the Karoo. It keeps up to 24 results in memory while it runs. It doesn't save your listening history to disk.</p>
-        <p>Close the player to stop sharing song details.</p>
+        <p><Wordmark /> saves your preferred text size and, for direct Bluetooth connections, your iPhone’s Bluetooth address on the Karoo. It keeps up to 24 results in memory and doesn’t save a listening history to disk.</p>
+        <p>Close the player to stop lyric lookups. Remove the field from your ride profile to stop its separate connection.</p>
         <p><a href="https://lrclib.net/privacy">LRCLIB privacy policy</a> · <a href="https://lrclib.net/developers/authorizations/nsegmDnQU1AG91B9DqAtjW9PD2Z4Mh73_BgaL6U2ldI">LRCLIB authorization</a></p>
       </>
     ),
@@ -82,19 +95,21 @@ export function FAQ() {
   const [open, setOpen] = useState<string[]>([])
 
   useEffect(() => {
-    function showPrivacy() {
-      if (location.hash === "#privacy") {
-        setOpen(current => current.includes("privacy") ? current : [...current, "privacy"])
+    function showLinkedAnswer() {
+      const id = location.hash.slice(1)
+      if (entries.some(entry => entry.id === id)) {
+        setOpen(current => current.includes(id) ? current : [...current, id])
       }
     }
-    showPrivacy()
-    window.addEventListener("hashchange", showPrivacy)
-    return () => window.removeEventListener("hashchange", showPrivacy)
+    showLinkedAnswer()
+    window.addEventListener("hashchange", showLinkedAnswer)
+    return () => window.removeEventListener("hashchange", showLinkedAnswer)
   }, [])
 
   return (
     <Accordion type="multiple" value={open} onValueChange={next => {
-      if (location.hash === "#privacy" && !next.includes("privacy")) {
+      const id = location.hash.slice(1)
+      if (entries.some(entry => entry.id === id) && !next.includes(id)) {
         history.replaceState(null, "", location.pathname + location.search + "#faq")
       }
       setOpen(next)
