@@ -4,7 +4,8 @@ import { ArrowUpRight01Icon, PauseIcon, PlayIcon } from "@hugeicons/core-free-ic
 import { Button } from "@/components/ui/button"
 import { Slider } from "@/components/ui/slider"
 
-const movie = "media/scream-karoo.mp4"
+const movie = "media/scream-ride.mp4"
+const frameDuration = 1 / 24
 function clock(seconds: number) {
   return Math.floor(seconds / 60) + ":" + String(Math.floor(seconds % 60)).padStart(2, "0")
 }
@@ -62,7 +63,7 @@ export function Preview() {
     const next = pendingTime.current
     pendingTime.current = null
     // At the exact end WebKit loops to zero even while paused. Stop on the last frame.
-    video.currentTime = Math.min(next, Math.max(0, video.duration - 1 / 30))
+    video.currentTime = Math.min(next, Math.max(0, video.duration - frameDuration))
   }
 
   function beginDrag(event: ReactPointerEvent) {
@@ -74,29 +75,27 @@ export function Preview() {
 
   return (
     <figure id="preview" className="min-w-0">
-      <div className="record">
-        <div className="deck">
-          <video ref={ref} muted playsInline loop preload="metadata" width="1080" height="1920"
-            className="block aspect-[9/16] h-auto w-full cursor-pointer"
-            poster="media/poster.jpg" src={movie}
-            aria-label="Scream! offline demo in a Karoo 3 frame" aria-describedby="movie-description"
-            onClick={toggle} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
-            onTimeUpdate={e => {
-              if (!drag.current && pendingTime.current === null && !e.currentTarget.seeking) {
-                setTime(e.currentTarget.currentTime)
-              }
-            }}
-            onLoadedMetadata={e => {
-              setDuration(e.currentTarget.duration)
-              flushSeek()
-            }}
-            onSeeked={flushSeek}
-            onError={() => setError(true)}
-          />
-        </div>
+      <div className="ride">
+        <video ref={ref} muted playsInline loop preload="metadata" width="960" height="1200"
+          className="block h-auto w-full cursor-pointer"
+          poster="media/scream-ride.jpg" src={movie}
+          aria-label="Scream! on a handlebar-mounted Karoo 3" aria-describedby="movie-description"
+          onClick={toggle} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
+          onTimeUpdate={e => {
+            if (!drag.current && pendingTime.current === null && !e.currentTarget.seeking) {
+              setTime(e.currentTarget.currentTime)
+            }
+          }}
+          onLoadedMetadata={e => {
+            setDuration(e.currentTarget.duration)
+            flushSeek()
+          }}
+          onSeeked={flushSeek}
+          onError={() => setError(true)}
+        />
       </div>
       <figcaption className="mx-auto mt-3 flex max-w-sm items-center justify-center gap-3 text-sm text-muted-foreground tabular-nums">
-        <span id="movie-description" className="sr-only">The welcome screen opens the silent demo of Last Ferry. Lyrics scroll as the current line turns white. Tapping Aa makes the lyrics larger.</span>
+        <span id="movie-description" className="sr-only">From the rider’s view, the Karoo shows a silent demo of Last Ferry. Lyrics scroll as the current line turns white. Tapping Aa makes the lyrics larger.</span>
         {error ? <span role="status">Preview unavailable</span> : <>
           <Button size="icon-lg" variant="outline" aria-label={playing ? "Pause preview" : "Play preview"} onClick={toggle}>
             <HugeiconsIcon icon={playing ? PauseIcon : PlayIcon} strokeWidth={2} aria-hidden />

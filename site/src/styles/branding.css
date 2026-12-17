@@ -13,46 +13,44 @@ html.dark {
 .brand-wordmark { width: 99px; height: auto; }
 .logo { width: min(100%, 58vh, 530px); margin: 0 0 24px -1%; }
 
-.record {
-  position: relative;
-  display: grid;
-  place-items: center;
-  isolation: isolate;
-  width: 100%;
-  margin: auto;
+.ride {
+  width: min(100%, 59vh);
+  aspect-ratio: 4 / 5;
+  margin-inline: auto;
+  /* Sample smoothstep at 10% intervals. Each edge sets its own fade length. */
+  --ease: transparent, rgb(0 0 0 / 2.8%), rgb(0 0 0 / 10.4%), rgb(0 0 0 / 21.6%),
+    rgb(0 0 0 / 35.2%), rgb(0 0 0 / 50%), rgb(0 0 0 / 64.8%),
+    rgb(0 0 0 / 78.4%), rgb(0 0 0 / 89.6%), rgb(0 0 0 / 97.2%), black;
+  --ends: linear-gradient(to bottom, var(--ease) 13%), linear-gradient(to top, var(--ease) 20%);
+  --sides: linear-gradient(to right, var(--ease) 18%), linear-gradient(to left, var(--ease) 18%);
+  --vignette: radial-gradient(ellipse at 50% 46%, black 41%, rgb(0 0 0 / 94%) 52%,
+    rgb(0 0 0 / 77%) 63%, rgb(0 0 0 / 51%) 74%, rgb(0 0 0 / 21%) 88%, transparent);
+  --mask: var(--ends), var(--sides), var(--vignette);
+  -webkit-mask-image: var(--mask);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--mask);
+  mask-composite: intersect;
 }
-.record::before {
-  content: "";
-  position: absolute;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  z-index: -1;
-  width: 98%;
-  background: repeating-radial-gradient(circle, #000 0 4px, #333 4px 5px);
-  border: 1px solid #393939;
-  mask-image: linear-gradient(131deg, #000 8%, #fff5 36%, #000 51%, #fff5 68%, #000 90%);
+@media (max-width: 839px) {
+  .ride {
+    position: relative;
+    width: min(112.35%, 530px);
+    left: 50%;
+    translate: -50% 0;
+    margin: -1.25rem 0 -.5rem;
+  }
 }
-.deck {
-  width: min(65%, 38vh, 368px);
-  filter: drop-shadow(0 19px 14px #0009);
+@media (max-width: 530px) {
+  .ride { --mask: var(--ends); }
 }
-.deck video {
-  -webkit-mask: url("../../../media/device.svg") center / 100% 100% no-repeat;
-  mask: url("../../../media/device.svg") center / 100% 100% no-repeat;
-}
-
 @media (min-width: 840px) and (max-height: 740px) {
   .logo { width: min(90%, 54vh); }
-  .record { max-width: 65vh; }
-  .deck { width: 57%; }
 }
 @media (max-width: 839px) {
   .brand { min-height: 38px; gap: 1px; }
   .brand-wordmark { width: 85px; }
   .brand-head { width: 32px; height: 32px; }
   .logo { margin: 0 auto 21px; width: min(86%, 380px); }
-  .record { max-width: 470px; }
-  .deck { width: 60%; }
 }
 @media (max-width: 380px) {
   header .brand-head { width: 26px; height: 26px; }
