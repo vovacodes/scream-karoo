@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import { project } from "@/lib/release"
 
 export function Preview() {
   const ref = useRef<HTMLVideoElement>(null)
@@ -35,9 +36,9 @@ export function Preview() {
         />
       </button>
       <figcaption id="movie-description" className="sr-only">
-        From the rider’s view, the Karoo shows a silent demo of Last Ferry. Lyrics scroll as the current line turns white. Tapping Aa makes the lyrics larger.
+        In this silent preview, a handlebar-mounted Karoo shows the lyrics to “Last Ferry.” The current line turns white as the words scroll. Tapping Aa makes the text bigger.
       </figcaption>
-      {error && <p className="text-center text-sm text-muted-foreground" role="status">Preview unavailable</p>}
+      {error && <p className="text-center text-sm text-muted-foreground" role="status">The preview couldn’t load. <a className="underline" href={project + "#screenshots"}>See screenshots</a></p>}
     </figure>
   )
 }

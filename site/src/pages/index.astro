@@ -20,7 +20,7 @@ const heading = "font-heading text-4xl font-bold tracking-tight sm:text-5xl lg:t
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000">
   <title>Scream! | Turn your Karoo into a karaoke machine</title>
-  <meta name="description" content="See lyrics on your Hammerhead Karoo 3 as music plays on your iPhone. Watch the demo and install Scream! with Hammerhead Companion.">
+  <meta name="description" content="Play music on your iPhone and follow the lyrics on your Hammerhead Karoo 3. With Scream! you can open the lyrics right from your ride screen.">
   <link rel="canonical" href="https://vovacodes.github.io/scream-karoo/">
   <link rel="icon" href="media/icon.svg" type="image/svg+xml">
   <meta name="color-scheme" content="dark" />
@@ -50,27 +50,28 @@ const heading = "font-heading text-4xl font-bold tracking-tight sm:text-5xl lg:t
       <div class="space-y-8">
         <article class={step}>
           <h3 class={stepTitle}>Connect your Karoo</h3>
-          <p>Open this page on your iPhone. Use the latest version of Hammerhead Companion to pair your Karoo 3. Connect the Karoo to Wi-Fi and keep your iPhone online.</p>
+          <p>Open this page on your iPhone. Make sure your Karoo&nbsp;3 is connected in the latest version of Hammerhead Companion.</p>
+          <p>Your Karoo needs Wi-Fi for installation. Keep your iPhone online, too.</p>
         </article>
         <Separator />
         <article class={step}>
           <h3 class={stepTitle}>Send the app to your Karoo</h3>
           <p id="manual-install" class="group scroll-mt-16">
-            On your iPhone, <span class="group-target:hidden">tap <strong>Install <Wordmark /></strong></span><span class="hidden group-target:inline">press and hold <strong>Download APK</strong>, tap <strong>Share</strong>,</span> and choose Hammerhead Companion. Then tap <strong>Install</strong> on your Karoo.
+            <span class="group-target:hidden">Tap <strong>Install <Wordmark /></strong> on your iPhone.</span><span class="hidden group-target:inline">On your iPhone, press and hold <strong>Download APK</strong>, then tap <strong>Share</strong>.</span> Choose <strong>Hammerhead Companion</strong> from the share menu. When your Karoo asks, tap <strong>Install</strong>.
           </p>
           <Download client:load />
         </article>
         <Separator />
         <article class={step}>
-          <h3 class={stepTitle}>Play a song</h3>
-          <p>Start a song on your iPhone. On your Karoo, go to <strong>Apps</strong> → <strong>Extensions</strong> and tap <strong>Open</strong> next to <Wordmark />.</p>
-          <p><Wordmark /> connects through Hammerhead Companion automatically. If you see <strong>Can’t connect</strong>, check <a class="underline" href="#connection">connection help</a>.</p>
+          <h3 class={stepTitle}>Pick a song you almost know</h3>
+          <p>Play it on your iPhone. On your Karoo, go to <strong>Apps</strong> → <strong>Extensions</strong>, find <Wordmark /> and tap <strong>Open</strong>.</p>
+          <p><Wordmark /> uses your existing Companion connection to find the lyrics. No extra pairing needed. <a class="underline" href="#connection">Trouble connecting?</a></p>
         </article>
         <Separator />
         <article class={step}>
           <h3 class={stepTitle}>Add a ride shortcut</h3>
-          <p>While stopped, long-press a data field on your ride screen. Select <Wordmark />, tap its field and confirm with the checkmark.</p>
-          <p>The field shows the song and artist. Tap the song to open the full player. Tap the down arrow to return to your ride.</p>
+          <p>Want the song and artist on your ride screen? While stopped, press and hold the data field you’d like to replace. Select the field under <Wordmark /> and tap the checkmark.</p>
+          <p>Tap the song for lyrics. Tap the down arrow to get back to your ride.</p>
         </article>
       </div>
     </section>

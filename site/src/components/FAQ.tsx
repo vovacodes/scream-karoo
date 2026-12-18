@@ -6,12 +6,19 @@ import { project, version } from "@/lib/release"
 const entries = [
   {
     id: "requirements",
-    question: "Which devices can I use?",
+    question: "What do I need?",
     answer: (
       <>
-        <p>Version {version} has been tested on Karoo 3 with an iPhone. Android phones are untested. Karoo 2 is unsupported.</p>
-        <p>The optional ride field shows the song and artist. Set up the field and read lyrics while stopped.</p>
+        <p>A Karoo 3, an iPhone and Hammerhead Companion. <Wordmark /> runs on your Karoo, so you won’t need another phone app.</p>
+        <p>Version {version} doesn’t support Karoo 2. Android phones haven’t been tested yet.</p>
       </>
+    ),
+  },
+  {
+    id: "music",
+    question: "Do I need Spotify?",
+    answer: (
+      <p>Nope. Play a song in your usual music app. If your Karoo’s media player shows the title and artist, <Wordmark /> can look up the lyrics. No extra sign-in needed.</p>
     ),
   },
   {
@@ -19,41 +26,58 @@ const entries = [
     question: "What if my phone won’t connect?",
     answer: (
       <>
-        <p>Open Hammerhead Companion on your phone and check that your Karoo is connected. Play a song and check the media controls on your Karoo. On the <strong>Can’t connect</strong> screen, tap <strong>Try again</strong>.</p>
-        <p>The Companion media connection uses an undocumented interface that can change with Karoo updates. If it’s unavailable, the player can reconnect to a previously paired iPhone over Bluetooth.</p>
-        <p>To set this up manually, tap <strong>Connect via Bluetooth</strong> on the error screen. Allow Nearby devices and choose your iPhone. For a new pairing, tap <strong>Pair an iPhone</strong> if shown. In iPhone Bluetooth settings, tap the name on your Karoo and confirm the matching codes.</p>
-        <p>The ride field uses Companion for song details. You can still tap <strong>Open <Wordmark /></strong> to launch the player when no song is shown.</p>
+        <p>Check that your Karoo is connected in Hammerhead Companion. Play a song on your iPhone and look for it in your Karoo’s Control Center.</p>
+        <p>Go back to <Wordmark /> and tap <strong>Try again</strong> on the <strong>Can’t connect</strong> screen.</p>
+        <p>Still stuck? Tap <strong>Connect via Bluetooth</strong>, allow <strong>Nearby devices</strong> and choose your iPhone.</p>
+        <p>If your iPhone isn’t listed, tap <strong>Pair an iPhone</strong>. On your iPhone, open <strong>Settings</strong> → <strong>Bluetooth</strong> and tap the name shown on your Karoo. If the codes match, confirm on both devices.</p>
+        <p><Wordmark /> tries Companion first. A Karoo update can change how Companion shares song details. If that happens, the player can switch to a previously paired iPhone.</p>
+      </>
+    ),
+  },
+  {
+    id: "ride",
+    question: <span>Why does the ride field say “Open <Wordmark />”?</span>,
+    answer: (
+      <>
+        <p>The ride field needs Companion to show the title and artist. Check your connection in Hammerhead Companion and start a song on your iPhone.</p>
+        <p>Direct Bluetooth works only in the full player. While stopped, tap <strong>Open <Wordmark /></strong> in the field to see the lyrics.</p>
       </>
     ),
   },
   {
     id: "offline",
-    question: <span>Can I use <Wordmark /> offline?</span>,
+    question: "Do I need Wi-Fi on a ride?",
     answer: (
       <>
-        <p>Tap <strong>Try demo</strong> to see how the lyrics scroll. The demo uses original lyrics and plays no audio.</p>
-        <p>To look up a song, connect your Karoo to Wi-Fi or use your iPhone's internet connection through Hammerhead Companion.</p>
+        <p>No. After installation, <Wordmark /> can use your iPhone’s internet connection through Companion to find lyrics.</p>
+        <p>No signal? Tap <strong>Try demo</strong> on the welcome screen. You’ll see the lyrics scroll without sound.</p>
       </>
     ),
   },
   {
     id: "playback",
-    question: "How do I control playback?",
+    question: "How do I use the player?",
     answer: (
       <>
-        <p>Use the buttons below the lyrics to pause, resume or skip tracks. Tap <strong>Aa</strong> to change the text size.</p>
-        <p>Drag the lyrics to read ahead. Tap them to return to the current line.</p>
-        <p>When you reopen <Wordmark />, it tries Companion first.</p>
+        <p>Use the buttons below the lyrics to pause, resume or skip a song. Tap <strong>Aa</strong> to change the text size.</p>
+        <p>Swipe to read ahead. For synced lyrics, tap the words or wait a few seconds to jump back to the current line.</p>
       </>
     ),
   },
   {
     id: "lyrics",
-    question: "Why don't the lyrics scroll?",
+    question: "Why aren’t the lyrics scrolling?",
+    answer: (
+      <p>Some songs come with lyrics but no timing information. If you see <strong>Swipe to scroll lyrics</strong>, swipe up to follow along.</p>
+    ),
+  },
+  {
+    id: "missing-lyrics",
+    question: "Why can’t I see any lyrics?",
     answer: (
       <>
-        <p>Check your Karoo's internet connection. Look for the song title and artist on your iPhone's lock screen. <Wordmark /> uses those details to find the song in <a href="https://lrclib.net/">LRCLIB</a>.</p>
-        <p>LRCLIB doesn't have lyrics for every recording. If the lyrics have no timestamps, scroll by hand.</p>
+        <p>Seeing <strong>No lyrics found</strong>? <a href="https://lrclib.net/">LRCLIB</a>, the library <Wordmark /> uses for lyrics, may not have this recording. Try another version of the song.</p>
+        <p>If you see <strong>Check Wi-Fi or Karoo Companion</strong>, check that your iPhone is online and connected through Companion. You can also use Wi-Fi on your Karoo. Tap the message to try again.</p>
       </>
     ),
   },
@@ -62,7 +86,8 @@ const entries = [
     question: "How do I install updates?",
     answer: (
       <>
-        <p>If you installed <Wordmark /> through a GitHub link, open the app details on your Karoo to check for updates. You can also share the latest app link from <a href={project + "/releases"}>GitHub Releases</a> with Hammerhead Companion.</p>
+        <p>Connect your Karoo to Wi-Fi and follow the <a href="#install">installation steps</a> again. No need to uninstall first.</p>
+        <p>Installed from a GitHub link? You can also check for updates in the app details on your Karoo.</p>
       </>
     ),
   },
@@ -71,11 +96,11 @@ const entries = [
     question: <span>What data does <Wordmark /> share?</span>,
     answer: (
       <>
-        <p><Wordmark /> reads song details and playback position through Companion or a direct iPhone Bluetooth connection. Your music login stays on your phone.</p>
-        <p>When Karoo requests the ride field, it uses Companion to show the title and artist. The field itself makes no lyric requests and adds nothing to your ride file.</p>
-        <p><Wordmark /> sends the song title and artist to LRCLIB over an encrypted connection. It includes the album and track length when available. Hammerhead Companion can relay the request. Each request identifies <Wordmark /> by its app identifier, version and GitHub address.</p>
-        <p><Wordmark /> saves your preferred text size and, for direct Bluetooth connections, your iPhone’s Bluetooth address on the Karoo. It keeps up to 24 results in memory and doesn’t save a listening history to disk.</p>
-        <p>Close the player to stop lyric lookups. Remove the field from your ride profile to stop its separate connection.</p>
+        <p>Your music login stays on your phone. <Wordmark /> reads what’s playing and where you are in the song through Companion or a direct Bluetooth connection.</p>
+        <p><strong>On your ride screen</strong>, Companion supplies the title and artist. The field itself makes no lyric requests and adds nothing to your ride file. Remove it from your ride profile to stop receiving song details there.</p>
+        <p><strong>In the player</strong>, <Wordmark /> sends the title and artist to LRCLIB to find lyrics. It includes the album and song length when available. Each request is encrypted and includes the app ID, version and GitHub address. Companion can pass the request along.</p>
+        <p>Close the player to stop lookups. If you switch apps, <Wordmark /> can keep receiving song details for up to a minute. It won’t start new lookups in the background.</p>
+        <p><strong>On your Karoo</strong>, <Wordmark /> saves your text size and, if you connect directly, your iPhone’s Bluetooth address. It keeps up to 24 results in memory and doesn’t save your listening history to disk.</p>
         <p><a href="https://lrclib.net/privacy">LRCLIB privacy policy</a> · <a href="https://lrclib.net/developers/authorizations/nsegmDnQU1AG91B9DqAtjW9PD2Z4Mh73_BgaL6U2ldI">LRCLIB authorization</a></p>
       </>
     ),
@@ -85,7 +110,8 @@ const entries = [
     question: "How do I report a problem?",
     answer: (
       <>
-        <p><a href={project + "/issues"}>Open a GitHub issue</a>. Include your <Wordmark /> version, your Karoo software version and the steps that led to the problem. Anyone can read the report, so leave out personal details and Bluetooth addresses.</p>
+        <p><a href={project + "/issues"}>Open a GitHub issue</a> and describe what you did and what happened. Include your <Wordmark /> version and your Karoo software version.</p>
+        <p>Reports are public, so leave out personal details and Bluetooth addresses.</p>
       </>
     ),
   },
