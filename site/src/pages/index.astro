@@ -7,6 +7,7 @@ import { Separator } from "@/components/ui/separator"
 import { Preview } from "@/components/Preview"
 import { Download } from "@/components/Download"
 import { FAQ, StaticFAQ } from "@/components/FAQ"
+import { version } from "@/lib/release"
 
 const step = "space-y-3 text-base leading-relaxed text-pretty text-muted-foreground [&_strong]:font-semibold [&_strong]:text-foreground"
 const stepTitle = "font-heading text-2xl font-semibold tracking-tight text-foreground"
@@ -22,7 +23,7 @@ const heading = "font-heading text-4xl font-bold tracking-tight sm:text-5xl lg:t
   <title>Scream! | Turn your Karoo into a karaoke machine</title>
   <meta name="description" content="Play music on your iPhone and follow the lyrics on your Hammerhead Karoo 3. With Scream! you can open the lyrics right from your ride screen.">
   <link rel="canonical" href="https://vovacodes.github.io/scream-karoo/">
-  <link rel="icon" href="media/icon.svg" type="image/svg+xml">
+  <link rel="icon" href={`media/icon.svg?v=${version}`} type="image/svg+xml">
   <meta name="color-scheme" content="dark" />
   <noscript><style is:inline>[data-slot="accordion"], #preview button { display: none; }</style></noscript>
 </head>
@@ -70,8 +71,9 @@ const heading = "font-heading text-4xl font-bold tracking-tight sm:text-5xl lg:t
         <Separator />
         <article class={step}>
           <h3 class={stepTitle}>Add a ride shortcut</h3>
-          <p>Want the song and artist on your ride screen? While stopped, press and hold the data field you’d like to replace. Select the field under <Wordmark /> and tap the checkmark.</p>
-          <p>Tap the song for lyrics. Tap the down arrow to get back to your ride.</p>
+          <p>While stopped, press and hold a data field on your ride screen. Under <Wordmark />, choose <strong><Wordmark /></strong> for the song and artist or <strong>Track Power</strong> for average and peak watts per song. Tap the checkmark.</p>
+          <p>Tap either field for lyrics. Tap the down arrow to get back to your ride.</p>
+          <p>Track Power is on by default. With a power meter, it saves qualifying efforts on your Karoo during recorded rides. <a class="underline" href="#track-power">See how it works or turn it off.</a></p>
         </article>
       </div>
     </section>

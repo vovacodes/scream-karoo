@@ -45,6 +45,18 @@ const entries = [
     ),
   },
   {
+    id: "track-power",
+    question: "How does Track Power work?",
+    answer: (
+      <>
+        <p>Record a ride with a power meter and play a song. <strong>AVG</strong> shows your average watts for that play, including coasting. <strong>PEAK</strong> shows your best one-second average. <strong>PR</strong> shows your previous best for the same recording.</p>
+        <p>A play needs at least 30 measured seconds and 80% of the track at normal speed to count. Pauses and missing readings don’t count toward coverage. Skipping or seeking can disqualify a play. You can set a record even when lyrics are missing.</p>
+        <p>While stopped, tap the gear on the welcome screen and open <strong>Power history</strong> to review your rides. Turn off <strong>Show in lyrics</strong> to hide watts in the player, or turn off <strong>Track Power</strong> to stop recording them.</p>
+        <p>Want to see it without riding? <strong>Try demo</strong> uses simulated watts and leaves your history untouched.</p>
+      </>
+    ),
+  },
+  {
     id: "offline",
     question: "Do I need Wi-Fi on a ride?",
     answer: (
@@ -97,10 +109,12 @@ const entries = [
     answer: (
       <>
         <p>Your music login stays on your phone. <Wordmark /> reads what’s playing and where you are in the song through Companion or a direct Bluetooth connection.</p>
-        <p><strong>On your ride screen</strong>, Companion supplies the title and artist. The field itself makes no lyric requests and adds nothing to your ride file. Remove it from your ride profile to stop receiving song details there.</p>
+        <p><strong>On your ride screen</strong>, Companion supplies the title and artist. Neither ride field looks up lyrics or writes to your ride file.</p>
         <p><strong>In the player</strong>, <Wordmark /> sends the title and artist to LRCLIB to find lyrics. It includes the album and song length when available. Each request is encrypted and includes the app ID, version and GitHub address. Companion can pass the request along.</p>
-        <p>Close the player to stop lookups. If you switch apps, <Wordmark /> can keep receiving song details for up to a minute. It won’t start new lookups in the background.</p>
-        <p><strong>On your Karoo</strong>, <Wordmark /> saves your text size and, if you connect directly, your iPhone’s Bluetooth address. It keeps up to 24 results in memory and doesn’t save your listening history to disk.</p>
+        <p>Close the player to stop lyric lookups. It keeps up to 24 results in memory. Your Karoo saves your text size, Track Power preferences and, if you connect directly, your iPhone’s Bluetooth address.</p>
+        <p><strong>Track Power</strong> is on by default. During rides it can follow Companion playback even when the player is closed and no field is visible. Direct Bluetooth contributes only while the player is open.</p>
+        <p>For each qualifying play, your Karoo stores the song details, date, time, ride, play order, measured time, average and peak watts, and where the peak occurred. These records stay on the device. Track Power saves no raw power trace or location.</p>
+        <p>Turn off <strong>Settings → Track Power</strong> to stop collection. Saved efforts remain even if you discard the ride. While stopped, use <strong>Settings → Power history → All time → Clear power history</strong> to delete them.</p>
         <p><a href="https://lrclib.net/privacy">LRCLIB privacy policy</a> · <a href="https://lrclib.net/developers/authorizations/nsegmDnQU1AG91B9DqAtjW9PD2Z4Mh73_BgaL6U2ldI">LRCLIB authorization</a></p>
       </>
     ),

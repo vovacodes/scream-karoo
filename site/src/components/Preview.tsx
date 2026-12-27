@@ -36,7 +36,7 @@ export function Preview() {
         />
       </button>
       <figcaption id="movie-description" className="sr-only">
-        In this silent preview, a handlebar-mounted Karoo shows the lyrics to “Last Ferry.” The current line turns white as the words scroll. Tapping Aa makes the text bigger.
+        In this silent preview, a handlebar-mounted Karoo shows the lyrics to “Last Ferry.” The current line turns white as the words scroll. Tapping Aa makes the text bigger. Track Power shows simulated average and peak watts below the lyrics.
       </figcaption>
       {error && <p className="text-center text-sm text-muted-foreground" role="status">The preview couldn’t load. <a className="underline" href={project + "#screenshots"}>See screenshots</a></p>}
     </figure>
