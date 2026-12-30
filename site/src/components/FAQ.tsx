@@ -49,7 +49,7 @@ const entries = [
     question: "How does Track Power work?",
     answer: (
       <>
-        <p>Record a ride with a power meter and play a song. <strong>AVG</strong> shows your average watts for that play, including coasting. <strong>PEAK</strong> shows your best one-second average. <strong>PR</strong> shows your previous best for the same recording.</p>
+        <p>Record a ride with a power meter and play a song. <strong>AVG</strong> shows your average watts for that play, including coasting. <strong>PEAK</strong> shows your best one-second average. A trophy marks your previous best for that track. The live peak turns amber as you approach your record and green when you beat it.</p>
         <p>A play needs at least 30 measured seconds and 80% of the track at normal speed to count. Pauses and missing readings don’t count toward coverage. Skipping or seeking can disqualify a play. You can set a record even when lyrics are missing.</p>
         <p>While stopped, tap the gear on the welcome screen and open <strong>Power history</strong> to review your rides. Turn off <strong>Show in lyrics</strong> to hide watts in the player, or turn off <strong>Track Power</strong> to stop recording them.</p>
         <p>Want to see it without riding? <strong>Try demo</strong> uses simulated watts and leaves your history untouched.</p>
